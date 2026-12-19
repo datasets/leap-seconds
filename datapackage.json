@@ -110,10 +110,7 @@
             "field": "s",
             "type": "quantitative",
             "scale": {
-              "domain": [
-                9,
-                38
-              ]
+              "domainMin": 9
             },
             "axis": {
               "title": "TAI minus UTC (seconds)"
