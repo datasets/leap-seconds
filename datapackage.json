@@ -1,0 +1,144 @@
+{
+  "name": "leap-seconds",
+  "title": "Every Leap Second since 1972",
+  "description": "Clocks have added 27 leap seconds since 1972 to keep atomic time in step with the Earth's rotation, but none since the last day of 2016, the longest gap so far. Every change in the difference between International Atomic Time (TAI) and Coordinated Universal Time (UTC) since 1972, from the IANA time zone database's copy of the IERS leap second list. Updated weekly.",
+  "licenses": [
+    {
+      "name": "other-pd",
+      "path": "https://data.iana.org/time-zones/tzdb/leap-seconds.list",
+      "title": "Public domain: \"This file is in the public domain\" (IANA leap-seconds.list)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "IANA Time Zone Database, leap-seconds.list (updated through IERS Bulletin C)",
+      "path": "https://data.iana.org/time-zones/tzdb/leap-seconds.list"
+    },
+    {
+      "title": "IERS Earth Orientation Center, Bulletin C",
+      "path": "https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.dat"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "leap-seconds",
+      "path": "data/leap-seconds.csv",
+      "title": "Every change in TAI minus UTC since 1972",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "effective_date"
+        ],
+        "fields": [
+          {
+            "name": "effective_date",
+            "type": "date",
+            "description": "Date (00:00 UTC) from which the new TAI minus UTC applies."
+          },
+          {
+            "name": "leap_second_day",
+            "type": "date",
+            "description": "The UTC day that ended with the leap second (23:59:60); blank for the starting offset of 1 January 1972."
+          },
+          {
+            "name": "leap_second",
+            "type": "integer",
+            "description": "Seconds added (1) or removed (-1); all have been added. Blank for the starting offset."
+          },
+          {
+            "name": "tai_minus_utc",
+            "type": "integer",
+            "description": "International Atomic Time minus Coordinated Universal Time, seconds, from the effective date."
+          },
+          {
+            "name": "ntp_timestamp",
+            "type": "integer",
+            "description": "Effective time as an NTP timestamp (seconds since 1 January 1900), as in the source."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "steps",
+      "title": "27 leap seconds since 1972, and none since the end of 2016",
+      "description": "International Atomic Time (TAI) minus Coordinated Universal Time (UTC), seconds, from 1972 to today; each step is a leap second (IANA leap-seconds.list).",
+      "resources": [
+        "leap-seconds"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.tai_minus_utc)",
+            "as": "s"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "interpolate": "step-after",
+          "strokeWidth": 2.5,
+          "color": "#111827",
+          "point": {
+            "filled": true,
+            "size": 30,
+            "color": "#111827"
+          }
+        },
+        "encoding": {
+          "x": {
+            "field": "effective_date",
+            "type": "temporal",
+            "scale": {
+              "domain": [
+                "1972-01-01",
+                "2027-01-01"
+              ]
+            },
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": 11
+            }
+          },
+          "y": {
+            "field": "s",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                9,
+                38
+              ]
+            },
+            "axis": {
+              "title": "TAI minus UTC (seconds)"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "effective_date",
+              "type": "temporal",
+              "format": "%-d %b %Y",
+              "title": "From"
+            },
+            {
+              "field": "s",
+              "type": "quantitative",
+              "title": "TAI minus UTC (s)"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
