@@ -88,12 +88,7 @@
           "type": "line",
           "interpolate": "step-after",
           "strokeWidth": 2.5,
-          "color": "#111827",
-          "point": {
-            "filled": true,
-            "size": 30,
-            "color": "#111827"
-          }
+          "color": "#111827"
         },
         "encoding": {
           "x": {
