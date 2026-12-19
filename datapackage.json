@@ -70,7 +70,7 @@
     {
       "name": "steps",
       "title": "27 leap seconds since 1972, and none since the end of 2016",
-      "description": "International Atomic Time (TAI) minus Coordinated Universal Time (UTC), seconds, from 1972 to today; each step is a leap second (IANA leap-seconds.list).",
+      "description": "International Atomic Time (TAI) minus Coordinated Universal Time (UTC), seconds, from 1972 to the last change on 1 January 2017; nothing has changed since. Each step is a leap second (IANA leap-seconds.list).",
       "resources": [
         "leap-seconds"
       ],
